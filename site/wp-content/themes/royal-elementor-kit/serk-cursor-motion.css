@@ -1429,3 +1429,46 @@ body .serk-form :is(input:not([type="checkbox"]), select, textarea),
     padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* Flexible mobile layout for /products/ INDEX category nav bar */
+@media (max-width: 768px) {
+  body .serk-overview-shell .serk-category-nav,
+  .serk-category-nav {
+    position: relative !important;
+    top: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    border-radius: 16px !important;
+  }
+  body .serk-overview-shell .serk-category-nav::-webkit-scrollbar,
+  .serk-category-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+  body .serk-overview-shell .serk-category-nav > span {
+    flex-shrink: 0 !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+    margin-right: 2px !important;
+  }
+  body .serk-overview-shell .serk-category-nav .serk-cat-pill,
+  .serk-category-nav .serk-cat-pill {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    font-size: 12px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}

@@ -625,8 +625,8 @@ section[data-id="e959569"],
 #serk-global-header .serk-top-bar-inner { justify-content: space-between; min-height: 26px; }
 #serk-global-header .serk-top-bar-left,
 #serk-global-header .serk-top-bar-right { display: flex; align-items: center; }
-#serk-global-header .serk-top-bar-left { gap: clamp(20px, 2.1vw, 42px); }
-#serk-global-header .serk-top-bar-right { gap: 14px; }
+#serk-global-header .serk-top-bar-left { display: none !important; }
+#serk-global-header .serk-top-bar-right { gap: 14px; margin-left: auto !important; }
 #serk-global-header .serk-top-bar a { color: var(--serk-theme-on-shell, #ccc) !important; font-size: clamp(11px, .68vw, 14px) !important; }
 #serk-global-header a:hover { text-decoration: none; }
 #serk-global-header a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }

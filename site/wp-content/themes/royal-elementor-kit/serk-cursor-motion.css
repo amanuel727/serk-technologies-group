@@ -1332,3 +1332,100 @@ body .serk-form :is(input:not([type="checkbox"]), select, textarea),
     padding-bottom: 104px !important;
   }
 }
+
+/* Mobile adaptive crystal glass floating bottom navigation dock */
+@media (max-width: 768px) {
+  #serk-global-header .serk-nav-desktop {
+    display: block !important;
+    position: fixed !important;
+    left: 50% !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    z-index: 9999 !important;
+    margin-left: 0 !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    background: linear-gradient(135deg, rgba(24, 24, 28, 0.48), rgba(10, 10, 14, 0.38)) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 999px !important;
+    padding: 5px 6px !important;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition:
+      background 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #serk-global-header .serk-nav-desktop::-webkit-scrollbar {
+    display: none !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(242, 242, 247, 0.52)) !important;
+    border: 1px solid rgba(17, 17, 17, 0.14) !important;
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(17, 17, 17, 0.05) !important;
+  }
+  #serk-global-header .serk-nav-desktop .serk-menu {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    align-items: center !important;
+  }
+  #serk-global-header .serk-nav-desktop .serk-nav-link {
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 220ms ease !important;
+  }
+  #serk-global-header .serk-nav-desktop .serk-nav-link:hover,
+  #serk-global-header .serk-nav-desktop .serk-nav-link:active {
+    transform: translateY(-3px) scale(1.05) !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+  }
+  #serk-global-header .serk-nav-desktop .serk-nav-link[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #111111 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link {
+    color: rgba(17, 17, 17, 0.84) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link:hover,
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link:active {
+    background: rgba(17, 17, 17, 0.08) !important;
+    color: #111111 !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link[aria-current="page"] {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+  }
+  #serk-global-header .serk-nav-desktop .serk-nav-link[aria-current="page"]::after,
+  #serk-global-header .serk-nav-desktop .serk-sub-menu {
+    display: none !important;
+  }
+  .serk-figma-hero-inner {
+    padding-bottom: 92px !important;
+  }
+  .serk-cm-footer .serk-cm-copyright {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+}

@@ -700,37 +700,49 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 		var refId = 'SERK-INQ-' + new Date().getFullYear() + ('0' + (new Date().getMonth() + 1)).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000);
 
-		var leadRecord = {
-			reference: refId,
-			timestamp: new Date().toISOString(),
-			name: name,
-			organization: org,
-			email: email,
-			phone: phone,
-			service: service,
-			message: message,
-			preferred_channel: channel,
-			timeline: timeline
-		};
+		var details = message + '\n\nPreferred follow-up: ' + channel + '\nTimeline: ' + timeline + '\nReference: ' + refId;
 
-		try {
-			var stored = JSON.parse(localStorage.getItem('serk_leads') || '[]');
-			stored.push(leadRecord);
-			localStorage.setItem('serk_leads', JSON.stringify(stored));
-		} catch(err) {
-			console.error('Storage error:', err);
-		}
-
-		setTimeout(function() {
+		fetch('/api/contact', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				fullName: name,
+				organization: org,
+				email: email,
+				phone: phone,
+				interest: service,
+				message: details
+			})
+		}).then(function(res) {
+			return res.json().catch(function() { return {}; }).then(function(data) {
+				if (res.ok && data.success) return;
+				var failure = new Error(data.error || '');
+				failure.fixable = res.status === 400;
+				throw failure;
+			});
+		}).then(function() {
 			document.getElementById('serk-lead-form').style.display = 'none';
 			document.getElementById('serk-ref-display').innerText = refId;
 			document.getElementById('serk-success-msg').innerHTML = 'Thank you, <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(org) + '). Your request regarding <strong>' + escapeHtml(service) + '</strong> has been received by our engineering and solutions desk in Mekelle. We will reach out via <strong>' + escapeHtml(channel) + '</strong> within 1 business day.';
 			
 			var waText = encodeURIComponent('Hello SERK Technologies Group, I just submitted an inquiry (' + refId + ') for ' + service + ' on behalf of ' + org + '. Looking forward to connecting.');
 			document.getElementById('serk-wa-direct-btn').href = 'https://wa.me/251999911192?text=' + waText;
-
 			document.getElementById('serk-success-box').style.display = 'block';
-		}, 400);
+		}).catch(function(err) {
+			btn.disabled = false;
+			btn.innerText = 'Send Project Inquiry';
+
+			if (err.fixable && err.message) {
+				errBox.textContent = err.message;
+			} else {
+				// Nothing reached us: say so, and hand over the message through email or WhatsApp.
+				var text = 'Name: ' + name + '\nOrganization: ' + org + '\nEmail: ' + email + '\nPhone: ' + phone + '\nInterest: ' + service + '\n\n' + details;
+				errBox.innerHTML = 'Your message was not sent. Please send it by <a id="serk-fallback-mail" style="color: inherit; font-weight: 600; text-decoration: underline;">email</a> or <a id="serk-fallback-wa" target="_blank" rel="noopener" style="color: inherit; font-weight: 600; text-decoration: underline;">WhatsApp</a>. What you wrote is already filled in.';
+				document.getElementById('serk-fallback-mail').href = 'mailto:serktechgroup@gmail.com?subject=' + encodeURIComponent('Project inquiry: ' + service) + '&body=' + encodeURIComponent(text);
+				document.getElementById('serk-fallback-wa').href = 'https://wa.me/251999911192?text=' + encodeURIComponent(text);
+			}
+			errBox.style.display = 'block';
+		});
 
 		return false;
 	}

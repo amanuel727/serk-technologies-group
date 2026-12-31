@@ -835,37 +835,49 @@ def fix_contact_page(h):
 
 \t\tvar refId = 'SERK-INQ-' + new Date().getFullYear() + ('0' + (new Date().getMonth() + 1)).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000);
 
-\t\tvar leadRecord = {
-\t\t\treference: refId,
-\t\t\ttimestamp: new Date().toISOString(),
-\t\t\tname: name,
-\t\t\torganization: org,
-\t\t\temail: email,
-\t\t\tphone: phone,
-\t\t\tservice: service,
-\t\t\tmessage: message,
-\t\t\tpreferred_channel: channel,
-\t\t\ttimeline: timeline
-\t\t};
+\t\tvar details = message + '\\n\\nPreferred follow-up: ' + channel + '\\nTimeline: ' + timeline + '\\nReference: ' + refId;
 
-\t\ttry {
-\t\t\tvar stored = JSON.parse(localStorage.getItem('serk_leads') || '[]');
-\t\t\tstored.push(leadRecord);
-\t\t\tlocalStorage.setItem('serk_leads', JSON.stringify(stored));
-\t\t} catch(err) {
-\t\t\tconsole.error('Storage error:', err);
-\t\t}
-
-\t\tsetTimeout(function() {
+\t\tfetch('/api/contact', {
+\t\t\tmethod: 'POST',
+\t\t\theaders: { 'Content-Type': 'application/json' },
+\t\t\tbody: JSON.stringify({
+\t\t\t\tfullName: name,
+\t\t\t\torganization: org,
+\t\t\t\temail: email,
+\t\t\t\tphone: phone,
+\t\t\t\tinterest: service,
+\t\t\t\tmessage: details
+\t\t\t})
+\t\t}).then(function(res) {
+\t\t\treturn res.json().catch(function() { return {}; }).then(function(data) {
+\t\t\t\tif (res.ok && data.success) return;
+\t\t\t\tvar failure = new Error(data.error || '');
+\t\t\t\tfailure.fixable = res.status === 400;
+\t\t\t\tthrow failure;
+\t\t\t});
+\t\t}).then(function() {
 \t\t\tdocument.getElementById('serk-lead-form').style.display = 'none';
 \t\t\tdocument.getElementById('serk-ref-display').innerText = refId;
 \t\t\tdocument.getElementById('serk-success-msg').innerHTML = 'Thank you, <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(org) + '). Your request regarding <strong>' + escapeHtml(service) + '</strong> has been received by our engineering and solutions desk in Mekelle. We will reach out via <strong>' + escapeHtml(channel) + '</strong> within 1 business day.';
 \t\t\t
 \t\t\tvar waText = encodeURIComponent('Hello SERK Technologies Group, I just submitted an inquiry (' + refId + ') for ' + service + ' on behalf of ' + org + '. Looking forward to connecting.');
 \t\t\tdocument.getElementById('serk-wa-direct-btn').href = 'https://wa.me/251999911192?text=' + waText;
-
 \t\t\tdocument.getElementById('serk-success-box').style.display = 'block';
-\t\t}, 400);
+\t\t}).catch(function(err) {
+\t\t\tbtn.disabled = false;
+\t\t\tbtn.innerText = 'Send Project Inquiry';
+
+\t\t\tif (err.fixable && err.message) {
+\t\t\t\terrBox.textContent = err.message;
+\t\t\t} else {
+\t\t\t\t// Nothing reached us: say so, and hand over the message through email or WhatsApp.
+\t\t\t\tvar text = 'Name: ' + name + '\\nOrganization: ' + org + '\\nEmail: ' + email + '\\nPhone: ' + phone + '\\nInterest: ' + service + '\\n\\n' + details;
+\t\t\t\terrBox.innerHTML = 'Your message was not sent. Please send it by <a id="serk-fallback-mail" style="color: inherit; font-weight: 600; text-decoration: underline;">email</a> or <a id="serk-fallback-wa" target="_blank" rel="noopener" style="color: inherit; font-weight: 600; text-decoration: underline;">WhatsApp</a>. What you wrote is already filled in.';
+\t\t\t\tdocument.getElementById('serk-fallback-mail').href = 'mailto:serktechgroup@gmail.com?subject=' + encodeURIComponent('Project inquiry: ' + service) + '&body=' + encodeURIComponent(text);
+\t\t\t\tdocument.getElementById('serk-fallback-wa').href = 'https://wa.me/251999911192?text=' + encodeURIComponent(text);
+\t\t\t}
+\t\t\terrBox.style.display = 'block';
+\t\t});
 
 \t\treturn false;
 \t}

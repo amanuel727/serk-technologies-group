@@ -14,14 +14,26 @@ export interface SendLeadEmailParams {
   sourcePage?: string | null;
 }
 
-export async function sendLeadNotification(lead: SendLeadEmailParams) {
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export async function sendLeadNotification(input: SendLeadEmailParams) {
   if (!resend || !process.env.RESEND_API_KEY) {
     console.log('[Email Notification Skipped - No RESEND_API_KEY configured]');
-    console.log('Lead Details:', lead);
-    return { success: true, message: 'Logged to console' };
+    return { success: false, error: 'RESEND_API_KEY is not configured' };
   }
 
   try {
+    // Visitors write these values, so escape them before they go into the email HTML.
+    const lead = Object.fromEntries(
+      Object.entries(input).map(([key, value]) => [key, value ? escapeHtml(value) : value])
+    ) as unknown as SendLeadEmailParams;
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #DEE6E0; border-radius: 8px;">
         <div style="border-bottom: 2px solid #0D4634; padding-bottom: 12px; margin-bottom: 20px;">
@@ -70,9 +82,9 @@ export async function sendLeadNotification(lead: SendLeadEmailParams) {
     const { data, error } = await resend.emails.send({
       from: 'SERK Leads <onboarding@resend.dev>',
       to: [NOTIFICATION_EMAIL],
-      subject: `[SERK Lead] ${lead.fullName} (${lead.organization || lead.industry || 'Inquiry'})`,
+      subject: `[SERK Lead] ${input.fullName} (${input.organization || input.industry || 'Inquiry'})`.replace(/[\r\n]+/g, ' '),
       html: htmlContent,
-      replyTo: lead.email,
+      replyTo: input.email,
     });
 
     if (error) {

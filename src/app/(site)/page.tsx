@@ -388,20 +388,17 @@ export default async function HomePage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14 opacity-80 grayscale hover:grayscale-0 transition-all">
-            <div className="h-10 relative w-32">
-              <Image src="/images/client-zoscales.png" alt="Zoscales" fill className="object-contain" />
+            <div className="h-12 relative w-32">
+              <Image src="/wp-content/uploads/serk/partner-kabun.png" alt="KaBUN Coffee" fill className="object-contain" />
             </div>
-            <div className="h-10 relative w-32">
-              <Image src="/images/client-innobiz.png" alt="Innobiz" fill className="object-contain" />
+            <div className="h-12 relative w-32">
+              <Image src="/wp-content/uploads/serk/partner-yummy.png" alt="Yummy Café &amp; Bakery" fill className="object-contain" />
             </div>
-            <div className="h-10 relative w-36">
-              <Image src="/images/client-hibret-bank.png" alt="Hibret Bank" fill className="object-contain" />
+            <div className="h-12 relative w-32">
+              <Image src="/wp-content/uploads/serk/partner-vision.png" alt="Vision Real Estate" fill className="object-contain" />
             </div>
-            <div className="h-10 relative w-28">
-              <Image src="/images/client-sequa.png" alt="Sequa" fill className="object-contain" />
-            </div>
-            <div className="h-10 relative w-28">
-              <Image src="/images/client-tebita.png" alt="Tebita" fill className="object-contain" />
+            <div className="h-12 relative w-32">
+              <Image src="/wp-content/uploads/serk/partner-senselet.png" alt="Senselet Construction PLC" fill className="object-contain" />
             </div>
           </div>
         </div>

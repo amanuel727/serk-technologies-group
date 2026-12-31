@@ -51,7 +51,7 @@ export default function AdminUniversalContentEditor() {
   const [newPartner, setNewPartner] = useState<Partial<PartnerItem>>({
     name: '',
     category: 'ENTERPRISE PARTNER',
-    logoUrl: '/wp-content/uploads/serk/client-zoscales.png',
+    logoUrl: '/wp-content/uploads/serk/serk-brand-mark.png',
     imageFit: 'contain',
     description: '',
     websiteUrl: 'https://',
@@ -496,7 +496,7 @@ export default function AdminUniversalContentEditor() {
                   id: `partner-${Date.now()}`,
                   name: '',
                   category: 'STRATEGIC COLLABORATION',
-                  logoUrl: '/wp-content/uploads/serk/client-zoscales.png',
+                  logoUrl: '/wp-content/uploads/serk/serk-brand-mark.png',
                   description: '',
                   websiteUrl: 'https://',
                   collabText: 'Active Portfolio Collaboration • Verified Partner',
@@ -535,7 +535,7 @@ export default function AdminUniversalContentEditor() {
                     value={newPartner.name || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, name: e.target.value })}
                     className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
-                    placeholder="e.g. Ethiopian Airlines / Zoscales Partners"
+                    placeholder="e.g. KaBUN Coffee"
                   />
                 </div>
 
@@ -692,7 +692,7 @@ export default function AdminUniversalContentEditor() {
                         id: `partner-${Date.now()}`,
                         name: newPartner.name || 'New Partner',
                         category: newPartner.category || 'PARTNER',
-                        logoUrl: newPartner.logoUrl || '/wp-content/uploads/serk/client-zoscales.png',
+                        logoUrl: newPartner.logoUrl || '/wp-content/uploads/serk/serk-brand-mark.png',
                         description: newPartner.description || '',
                         websiteUrl: newPartner.websiteUrl || '#',
                         collabText: newPartner.collabText || 'Verified Partner',

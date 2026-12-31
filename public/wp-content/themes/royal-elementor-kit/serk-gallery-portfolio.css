@@ -13,13 +13,13 @@ body.serk-gallery-page {
 .serk-photo-gallery {
   --serk-photo-gutter: var(--serk-gutter, max(5vw, 24px));
   --serk-photo-gap: clamp(22px, 4.4vw, 84px);
-  --serk-photo-height: clamp(398px, calc(100svh - 236px), 938px);
+  --serk-photo-height: clamp(398px, calc(100svh - 312px), 938px);
   --serk-photo-width: min(76vw, 1100px);
   --serk-photo-display: var(--serk-display, Inter, Arial, sans-serif);
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 95px);
-  padding-bottom: 22px;
+  padding-bottom: 98px; /* room for the floating dock */
   color: var(--serk-gallery-ink);
   background-color: var(--serk-gallery-canvas);
   background-image:

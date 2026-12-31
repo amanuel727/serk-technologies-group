@@ -35,7 +35,7 @@ export default async function AdminDashboardOverview() {
     { id: 'ai-security', name: 'AI & Security Research', count: 3, desc: '5D Estimator, QUORUM & Sentinel AI' },
     { id: 'enterprise-operations', name: 'Enterprise & Operations', count: 4, desc: 'Office OS, Finance, POS & Materials' },
     { id: 'solutions', name: 'Core Solutions & Integrations', count: 2, desc: 'Automation Copilots & SERK Pay' },
-    { id: 'ventures', name: 'Digital Ventures', count: 4, desc: 'Segar Ride, Delivery, LO Africa & Visit Tigray' },
+    { id: 'ventures', name: 'Digital Ventures', count: 3, desc: 'Segar Ride, Delivery & Visit Tigray' },
     { id: 'affiliated', name: 'Affiliated Businesses', count: 4, desc: 'KaBUN, Yummy Bakery, Vision & Senselet' },
     { id: 'future-innovation', name: 'Future Innovation', count: 3, desc: 'Motors, Hardware Compute & Academy' },
   ];

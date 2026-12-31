@@ -34,7 +34,7 @@ CATEGORIES_ORDER = [
         'id': 'ventures',
         'title': 'Digital Ventures',
         'subtitle': 'Autonomous digital platforms exploring urban mobility, connected delivery, transparent commerce, and heritage tourism.',
-        'slugs': ['segar-ride', 'segar-delivery', 'lo-africa', 'visit-tigray']
+        'slugs': ['segar-ride', 'segar-delivery', 'visit-tigray']
     },
     {
         'id': 'affiliated',
@@ -66,7 +66,6 @@ IMAGE_FALLBACKS = {
     'serk-hardware': '/images/client-zoscales.png',
     'academy-community': '/images/pill_team.jpg',
     'segar-delivery': '/wp-content/uploads/serk/serk-why-choose.jpg',
-    'lo-africa': '/images/client-innobiz.png',
     'visit-tigray': '/images/pill_tower.jpg',
     'ai-automation': '/images/serk-photo-engineering.jpg',
     'serk-pay': '/images/client-hibret-bank.png',

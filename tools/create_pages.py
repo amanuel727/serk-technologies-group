@@ -347,7 +347,7 @@ ventures_body = '''
 
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-            <span class="serk-badge serk-badge-alpha"><span>Platform Development</span></span>
+            <span class="serk-badge serk-badge-alpha"><span>Concept / Feasibility</span></span>
             <h3 style="font-size: 1.5rem; font-weight: 700; color: #101513; margin: 12px 0 8px 0;">Segar Delivery &amp; Express</h3>
             <p style="font-size: 0.85rem; font-weight: 600; color: #0D4634; text-transform: uppercase; margin-bottom: 14px;">Commercial &amp; Urban Logistics</p>
             <p style="font-size: 0.95rem; color: #5B6761; line-height: 1.6;">Moving packages as reliably as people. Connecting merchants, restaurants, and retail stores with motorcycle and vehicle couriers, real-time milestones, and digital proof of delivery.</p>
@@ -359,25 +359,13 @@ ventures_body = '''
 
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-            <span class="serk-badge serk-badge-alpha"><span>Heritage Technology Initiative</span></span>
+            <span class="serk-badge serk-badge-alpha"><span>Research &amp; Prototype</span></span>
             <h3 style="font-size: 1.5rem; font-weight: 700; color: #101513; margin: 12px 0 8px 0;">Visit Tigray</h3>
             <p style="font-size: 0.85rem; font-weight: 600; color: #0D4634; text-transform: uppercase; margin-bottom: 14px;">Digital Tourism &amp; Cultural Heritage</p>
             <p style="font-size: 0.95rem; color: #5B6761; line-height: 1.6;">Promoting heritage discovery, site itineraries, and authentic storytelling. Connecting travelers with regional destinations, historical knowledge, and licensed local guides.</p>
         </div>
         <div style="margin-top: 24px;">
             <a href="/contact_us/?interest=tourism" class="elementor-button" style="padding: 10px 18px; text-decoration: none; display: inline-block;">Explore the Initiative</a>
-        </div>
-    </div>
-
-    <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-            <span class="serk-badge serk-badge-pilot" style="color: #9A5B20; border-color: rgba(154, 91, 32, 0.3);"><span>Regulatory &amp; Legal Approval Gate</span></span>
-            <h3 style="font-size: 1.5rem; font-weight: 700; color: #101513; margin: 12px 0 8px 0;">LO Africa</h3>
-            <p style="font-size: 0.85rem; font-weight: 600; color: #0D4634; text-transform: uppercase; margin-bottom: 14px;">Digital Commerce Platform</p>
-            <p style="font-size: 0.95rem; color: #5B6761; line-height: 1.6;">A consumer lowest-unique-bid platform concept based on transparent mechanics, participant account controls, and audited outcomes. Maintained under regulatory review prior to commercial release.</p>
-        </div>
-        <div style="margin-top: 24px;">
-            <a href="/contact_us/?interest=other" class="elementor-button" style="padding: 10px 18px; text-decoration: none; display: inline-block;">Learn About the Platform</a>
         </div>
     </div>
 
@@ -594,81 +582,79 @@ partners_body = '''
         <span class="wpr-advanced-text-preffix">Some of Our </span>
         <span class="wpr-highlighted-text" style="color: #9A5B20;">Clients &amp; Partners</span>
     </h2>
-    <p style="font-size: 1.1rem; color: #5B6761; margin: 0;">we are honored to work with leading institutions, enterprises, and regional innovators</p>
 </div>
 
 <!-- Active Clients & Strategic Partners (Confirmed from Portfolio) -->
 <div style="margin-bottom: 24px; text-align: left;">
     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
         <span class="serk-badge serk-badge-production"><span>CONFIRMED ALLIANCES</span></span>
-        <span style="font-size: 0.88rem; color: #5B6761; font-weight: 500;">Active institutions &amp; commercial partners</span>
+        <span style="font-size: 0.88rem; color: #5B6761; font-weight: 500;">Active commercial partners</span>
     </div>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 48px;">
-    <!-- Partner 1: Zoscales Partners -->
+    <!-- Partner: KaBUN Coffee -->
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
         <div>
-            <div style="text-align: center; padding: 20px; background: #F8FAFC; border-radius: 8px; margin-bottom: 16px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
-                <img src="/wp-content/uploads/serk/client-zoscales.png" alt="Zoscales Partners" style="max-height: 44px; max-width: 100%; object-fit: contain;">
+            <div style="text-align: center; padding: 18px 24px; background: #F7FAF8; border-radius: 8px; margin-bottom: 16px; min-height: 120px; max-height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box;">
+                <img src="/wp-content/uploads/serk/partner-kabun.png" alt="KaBUN Coffee" style="max-height: 140px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block;">
             </div>
-            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>PRIVATE EQUITY &amp; GROWTH</span></span></div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Zoscales Partners</h3>
-            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Institutional private equity firm backing scalable, impactful enterprises across East Africa with robust governance.</p>
+            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>HOSPITALITY SYSTEMS</span></span></div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">KaBUN Coffee</h3>
+            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Real-world specialty café operations informing the frontline design of high-speed order counters, beverage recipes, coffee bean sourcing, and daily closeouts.</p>
         </div>
-        <div style="margin-top: 16px; font-size: 0.82rem; color: #0D4634; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px;">Active Portfolio Collaboration &bull; Verified Partner</div>
+        <div style="margin-top: 16px; font-size: 0.82rem; color: #101513; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>Operating Partner • Verified Collaboration</span>
+            
+        </div>
     </div>
 
-    <!-- Partner 2: innobiz-K Ethiopia -->
+    <!-- Partner: Yummy Café & Bakery -->
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
         <div>
-            <div style="text-align: center; padding: 20px; background: #F8FAFC; border-radius: 8px; margin-bottom: 16px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
-                <img src="/wp-content/uploads/serk/client-innobiz.png" alt="innobiz-K Ethiopia" style="max-height: 44px; max-width: 100%; object-fit: contain;">
+            <div style="text-align: center; padding: 18px 24px; background: #F7FAF8; border-radius: 8px; margin-bottom: 16px; min-height: 120px; max-height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box;">
+                <img src="/wp-content/uploads/serk/partner-yummy.png" alt="Yummy Café & Bakery" style="max-height: 140px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block;">
             </div>
-            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>INCUBATION &amp; INNOVATION</span></span></div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">innobiz-K Ethiopia</h3>
-            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Leading innovation center and accelerator hub driving high-growth tech ventures and entrepreneurship development.</p>
+            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>MULTI-SITE PRODUCTION</span></span></div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Yummy Café & Bakery</h3>
+            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Multi-location bakery production and retail coordination tracking central production kitchens, bulk ingredient stores, and retail shop replenishment.</p>
         </div>
-        <div style="margin-top: 16px; font-size: 0.82rem; color: #0D4634; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px;">Technology Acceleration &bull; Verified Partner</div>
+        <div style="margin-top: 16px; font-size: 0.82rem; color: #101513; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>Operating Partner • Verified Collaboration</span>
+            
+        </div>
     </div>
 
-    <!-- Partner 3: Hibret Bank -->
+    <!-- Partner: Vision Real Estate -->
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
         <div>
-            <div style="text-align: center; padding: 20px; background: #F8FAFC; border-radius: 8px; margin-bottom: 16px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
-                <img src="/wp-content/uploads/serk/client-hibret-bank.png" alt="Hibret Bank" style="max-height: 52px; max-width: 100%; object-fit: contain;">
+            <div style="text-align: center; padding: 18px 24px; background: #F7FAF8; border-radius: 8px; margin-bottom: 16px; min-height: 120px; max-height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box;">
+                <img src="/wp-content/uploads/serk/partner-vision.png" alt="Vision Real Estate" style="max-height: 140px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block;">
             </div>
-            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>COMMERCIAL BANKING</span></span></div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Hibret Bank (ሕብረት ባንክ)</h3>
-            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Premier commercial bank delivering trusted digital financial services, corporate payment channels, and financial ecosystem integrations.</p>
+            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>PROPERTY SYSTEMS</span></span></div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Vision Real Estate</h3>
+            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Property portfolio management tracking unit inventory, buyer installment payment milestones, construction progress updates, and lease agreements.</p>
         </div>
-        <div style="margin-top: 16px; font-size: 0.82rem; color: #0D4634; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px;">Financial Integration &bull; Verified Partner</div>
+        <div style="margin-top: 16px; font-size: 0.82rem; color: #101513; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>Enterprise Partner • Verified Collaboration</span>
+            
+        </div>
     </div>
 
-    <!-- Partner 4: sequa -->
+    <!-- Partner: Senselet Construction PLC -->
     <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
         <div>
-            <div style="text-align: center; padding: 20px; background: #F8FAFC; border-radius: 8px; margin-bottom: 16px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
-                <img src="/wp-content/uploads/serk/client-sequa.png" alt="sequa" style="max-height: 44px; max-width: 100%; object-fit: contain;">
+            <div style="text-align: center; padding: 18px 24px; background: #F7FAF8; border-radius: 8px; margin-bottom: 16px; min-height: 120px; max-height: 180px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box;">
+                <img src="/wp-content/uploads/serk/partner-senselet.png" alt="Senselet Construction PLC" style="max-height: 140px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block;">
             </div>
-            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>DEVELOPMENT COOPERATION</span></span></div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">sequa gGmbH</h3>
-            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Global development organization executing private sector enhancement and technical capacity programs internationally.</p>
+            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>CONSTRUCTION & INFRASTRUCTURE</span></span></div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Senselet Construction PLC</h3>
+            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Real civil infrastructure and commercial construction field workflows informing the engineering of SERK Construction OS and digital project controls.</p>
         </div>
-        <div style="margin-top: 16px; font-size: 0.82rem; color: #0D4634; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px;">Institutional Partnership &bull; Verified Partner</div>
-    </div>
-
-    <!-- Partner 5: Tebita Ambulance -->
-    <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
-        <div>
-            <div style="text-align: center; padding: 20px; background: #F8FAFC; border-radius: 8px; margin-bottom: 16px; min-height: 80px; display: flex; align-items: center; justify-content: center;">
-                <img src="/wp-content/uploads/serk/client-tebita.png" alt="Tebita Ambulance" style="max-height: 48px; max-width: 100%; object-fit: contain;">
-            </div>
-            <div style="margin-bottom: 8px;"><span class="serk-badge serk-badge-production"><span>EMERGENCY HEALTHCARE</span></span></div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">Tebita Ambulance (ቴቢታ)</h3>
-            <p style="font-size: 0.9rem; color: #5B6761; line-height: 1.6; margin: 0;">Pioneer emergency medical service provider operating pre-hospital response, medical transport, and clinical operations.</p>
+        <div style="margin-top: 16px; font-size: 0.82rem; color: #101513; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span>Enterprise Partner • Verified Collaboration</span>
+            
         </div>
-        <div style="margin-top: 16px; font-size: 0.82rem; color: #0D4634; font-weight: 600; border-top: 1px solid #F1F5F9; padding-top: 12px;">Clinical Operations &bull; Verified Partner</div>
     </div>
 </div>
 
@@ -739,7 +725,7 @@ pages_to_create = [
      'Inside SERK Technologies Group: our headquarters in Mekelle, engineering studios, healthcare technology deployments, and infrastructure operations.',
      gallery_body),
     ('partners/index.html', 'Partners & Clients', 'Some of Our Clients & Partners', 'ECOSYSTEM COLLABORATION',
-     'We are honored to collaborate with leading enterprises, healthcare institutions, financial partners, and industrial builders.',
+     'We are honored to work with leading businesses in hospitality, food production, real estate and construction.',
      partners_body),
     ('privacy/index.html', 'Privacy Policy', 'Privacy Policy', 'LEGAL & GOVERNANCE',
      'Innovation with Integrity means responsible, transparent data stewardship.',

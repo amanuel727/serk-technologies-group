@@ -251,7 +251,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     partners: {
       title: 'Some of Our Clients & Partners',
       subtitle:
-        'We are honored to work with leading institutions, enterprises, and regional innovators across Africa and Europe.',
+        'We are honored to work with leading businesses in hospitality, food production, real estate and construction.',
     },
     insights: {
       title: 'Insights & Technical Perspectives',

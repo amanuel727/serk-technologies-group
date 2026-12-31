@@ -70,10 +70,6 @@ const nextConfig = {
         { source: '/blog-landing-page-business-v1/', destination: '/blog-landing-page-business-v1/index.html' },
         { source: '/category/latest', destination: '/category/latest/index.html' },
         { source: '/category/latest/', destination: '/category/latest/index.html' },
-        { source: '/page/2', destination: '/page/2/index.html' },
-        { source: '/page/2/', destination: '/page/2/index.html' },
-        { source: '/page/3', destination: '/page/3/index.html' },
-        { source: '/page/3/', destination: '/page/3/index.html' },
       ],
       afterFiles: [],
       fallback: [],
@@ -81,6 +77,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/page/:page(2|3)', destination: '/insight', permanent: false },
+      { source: '/ventures/visit-tigray', destination: '/products/visit-tigray', permanent: false },
       { source: '/affiliated', destination: '/products#affiliated', permanent: false },
       { source: '/affiliated/', destination: '/products#affiliated', permanent: false },
       { source: '/category/affiliated', destination: '/products#affiliated', permanent: false },

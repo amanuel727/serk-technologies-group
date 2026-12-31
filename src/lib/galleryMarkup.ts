@@ -56,7 +56,7 @@ export function renderGallery(items: GalleryPhoto[], requestedCategory = '', una
     </figure>`;
   });
 
-  return `<main id="main-content" class="serk-photo-gallery">
+  return `<main id="main-content" class="serk-photo-gallery" data-serk-keep-dark>
     ${items.length ? `<section class="serk-photo-track" data-gallery-track tabindex="0" aria-label="Gallery photographs">
       ${panels.join('\n      ')}
     </section>` : ''}

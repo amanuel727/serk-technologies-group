@@ -64,7 +64,7 @@ export default function Header({ theme }: { theme?: ThemeConfig }) {
       <div className="serk-main-nav">
         <div className="serk-header-container serk-main-nav-inner">
           <a href="/" className="serk-brand-link" aria-label="SERK Technologies Group Home">
-            <span className="serk-brand-wordmark">SERK <small>TECHNOLOGIES GROUP</small></span>
+            <img src="/wp-content/uploads/serk/serk-logo-wide.png" alt="SERK Technologies Group" className="serk-header-logo" width={200} height={38} />
           </a>
           <nav className="serk-nav-desktop" aria-label="Main navigation">
             <ul className="serk-menu">

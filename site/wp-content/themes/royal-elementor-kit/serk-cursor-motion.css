@@ -1541,3 +1541,56 @@ body .serk-form :is(input:not([type="checkbox"]), select, textarea),
   border-radius: 999px !important;
   box-shadow: none !important;
 }
+
+/* ---- Dock legibility, tuck-away and phone fit ---- */
+#serk-global-header .serk-nav-desktop {
+  background: rgba(16, 16, 20, 0.88) !important;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background 320ms ease, border-color 320ms ease !important;
+}
+#serk-global-header .serk-nav-desktop.serk-dock-light {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+#serk-global-header .serk-nav-desktop.serk-dock-hidden:not(:focus-within) {
+  transform: translate(-50%, calc(100% + 40px)) !important;
+}
+@media (max-width: 768px) {
+  #serk-global-header .serk-nav-desktop .serk-nav-link {
+    padding: 0 clamp(3px, calc((100vw - 292px) / 10), 14px) !important;
+  }
+  /* Keep back-to-top clear of the dock */
+  body .wpr-stt-btn-align-fixed .wpr-stt-btn { bottom: 76px !important; }
+}
+
+/* About: the fixed 527px photo column pushed the page wider than tablets */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .elementor-1510 .elementor-element.elementor-element-c454d1c { --width: 52%; min-width: 0; }
+  .elementor-1510 .elementor-element.elementor-element-d552096 {
+    --width: 44%;
+    --flex-shrink: 1;
+    min-width: 0;
+  }
+  .elementor-1510 .elementor-element.elementor-element-02f6b3c { max-width: 100%; }
+  .elementor-1510 .elementor-element.elementor-element-02f6b3c img { width: 100%; }
+}
+
+/* The Royal Elementor plugin loops the heading width and clips the text */
+.wpr-anim-text-type-clip .wpr-anim-text-inner {
+  width: auto !important;
+  overflow: visible !important;
+}
+.wpr-anim-text-type-clip .wpr-anim-text-inner b {
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Readable small labels: white on black badges, deeper tan on About cards */
+body .serk-badge.serk-badge-production,
+body .serk-badge.serk-badge-production > span { color: #fff !important; }
+body .elementor-1510 .elementor-element .wpr-member-job { color: #8A5A2B !important; }
+body .elementor-1510 .elementor-element.elementor-element-e6a14c6 :is(.wpr-anim-text, .wpr-anim-text *) { color: #fff !important; }
+
+/* Partners: four cards sit two by two instead of three plus one */
+@media (min-width: 1024px) {
+  div[style*="minmax(320px, 1fr)"]:has(> :nth-child(4):last-child):has(img[src*="/partner-"]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

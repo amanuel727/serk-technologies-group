@@ -8,7 +8,7 @@ import PageHeaderBanner from '@/components/PageHeaderBanner';
 export const metadata = {
   title: 'Digital Ventures & Incubations | SERK Technologies Group',
   description:
-    'Sovereign commercial ventures incubated and engineered by SERK Technologies Group: Segar, Visit Tigray, LO Africa.',
+    'Sovereign commercial ventures incubated and engineered by SERK Technologies Group: Segar and Visit Tigray.',
 };
 
 export default function VenturesPage() {

@@ -67,6 +67,37 @@ function getAllHtmlFiles(dir: string): string[] {
   return results;
 }
 
+/** Index of the </div> that closes the <div> opening at `start`, or -1 if it is never closed. */
+function findClosingDiv(html: string, start: number): number {
+  const tags = /<div\b|<\/div>/gi;
+  tags.lastIndex = start;
+  let depth = 0;
+  for (let match = tags.exec(html); match; match = tags.exec(html)) {
+    depth += match[0] === '</div>' ? -1 : 1;
+    if (depth === 0) return match.index;
+  }
+  return -1;
+}
+
+/** Writes the real product counts into the Products menu and the homepage button. */
+function syncProductCounts(published: ProjectItem[]) {
+  const files = ['public', 'site'].flatMap((root) => getAllHtmlFiles(path.join(process.cwd(), root)));
+  for (const file of files) {
+    const previous = fs.readFileSync(file, 'utf-8');
+    let html = previous.replace(/Explore \d+\+? platforms/g, `Explore ${published.length} platforms`);
+    for (const { id } of CATEGORIES_ORDER) {
+      const count = published.filter(
+        (p) => p.category === id || p.category.toLowerCase().replace(/[\s&_]+/g, '-') === id
+      ).length;
+      html = html.replace(
+        new RegExp(`(<a href="/products/#${id}">[^<(]*)\\(\\d+\\)`, 'g'),
+        `$1(${count})`
+      );
+    }
+    if (html !== previous) fs.writeFileSync(file, html, 'utf-8');
+  }
+}
+
 export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
   try {
     const published = projects.filter((p) => p.isPublished !== false);
@@ -183,6 +214,9 @@ ${sectionsHtml.join('\n\n')}
         }
       }
     }
+
+    // Keep the menu counts and homepage button in step with the product list
+    syncProductCounts(published);
 
     // 2. Generate Ventures Page Content
     const ventureProjects = published.filter(
@@ -436,17 +470,18 @@ export function syncSiteContentToHtml(content: any): boolean {
       const isContact = filePath.includes('contact_us');
       if (isContact && content.pages?.contact) {
         const cnt = content.pages.contact;
+        const escapeText = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         if (cnt.title) {
           html = html.replace(
-            /<h1 class="elementor-heading-title elementor-size-default">Let’s Build Something That Works\.<\/h1>/g,
-            `<h1 class="elementor-heading-title elementor-size-default">${cnt.title}</h1>`
+            /(<h2 data-serk-contact="title">)[^<]*(<\/h2>)/,
+            (_m, open, close) => `${open}${escapeText(cnt.title)}${close}`
           );
           changed = true;
         }
         if (cnt.officeAddress) {
           html = html.replace(
-            /(<h3 class="elementor-icon-box-title">[\s\S]*?Office Location[\s\S]*?<\/h3>[\s\S]*?<p class="elementor-icon-box-description">)[^<]*(<\/p>)/i,
-            `$1${cnt.officeAddress}$2`
+            /(<dd data-serk-contact="office">)[^<]*(<\/dd>)/,
+            (_m, open, close) => `${open}${escapeText(cnt.officeAddress)}${close}`
           );
           changed = true;
         }
@@ -457,7 +492,7 @@ export function syncSiteContentToHtml(content: any): boolean {
       if (isPartners && Array.isArray(content.partners) && content.partners.length > 0) {
         const publishedPartners = content.partners.filter((p: any) => p.isPublished !== false);
         const partnerCardsHtml = publishedPartners.map((p: any) => {
-          const logo = p.logoUrl || '/wp-content/uploads/serk/client-zoscales.png';
+          const logo = p.logoUrl || '/wp-content/uploads/serk/serk-brand-mark.png';
           const cat = p.category || 'PARTNER';
           const collab = p.collabText || 'Active Portfolio Collaboration • Verified Partner';
           const website = p.websiteUrl && p.websiteUrl !== '#'
@@ -492,9 +527,7 @@ export function syncSiteContentToHtml(content: any): boolean {
         const gridTag = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 48px;">';
         const gridStart = html.indexOf(gridTag);
         if (gridStart !== -1) {
-          const gridEnd = html.indexOf('</div>\n\n</div>', gridStart);
-          const fallbackEnd = html.indexOf('</div>\n</div>', gridStart);
-          const actualEnd = gridEnd !== -1 ? gridEnd : fallbackEnd;
+          const actualEnd = findClosingDiv(html, gridStart);
 
           if (actualEnd !== -1) {
             html = html.substring(0, gridStart + gridTag.length) + '\n' + partnerCardsHtml + '\n' + html.substring(actualEnd);

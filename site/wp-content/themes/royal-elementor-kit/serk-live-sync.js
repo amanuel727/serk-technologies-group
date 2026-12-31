@@ -235,7 +235,7 @@
             } else {
               var newCard = document.createElement('div');
               newCard.style.cssText = 'background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);';
-              var logo = p.logoUrl || '/wp-content/uploads/serk/client-zoscales.png';
+              var logo = p.logoUrl || '/wp-content/uploads/serk/serk-brand-mark.png';
               var cat = p.category || 'PARTNER';
               var collab = p.collabText || 'Active Portfolio Collaboration • Verified Partner';
               var webLink = p.websiteUrl && p.websiteUrl !== '#' ? '<a href="' + p.websiteUrl + '" target="_blank" rel="noopener noreferrer" style="color: #0D4634; font-weight: 600; text-decoration: none;">Visit Website &rarr;</a>' : '';

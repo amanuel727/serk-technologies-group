@@ -4,25 +4,25 @@
    ========================================================================== */
 
 :root {
-  --serk-theme-bg: #FFFFFF;
-  --serk-theme-card-bg: #F5F5F5;
-  --serk-theme-primary: #111111;
-  --serk-theme-secondary: #333333;
-  --serk-theme-accent: #555555;
-  --serk-theme-text: #111111;
-  --serk-theme-text-muted: #555555;
-  --serk-theme-border: #D8D8D8;
-  --serk-theme-radius: 18px;
+  --serk-theme-bg: #FAF8F5;
+  --serk-theme-card-bg: #FFFFFF;
+  --serk-theme-primary: #000000;
+  --serk-theme-secondary: #B27134;
+  --serk-theme-accent: #E3AB72;
   --serk-theme-shell: #050505;
   --serk-theme-hero: #070707;
   --serk-theme-on-shell: #FFFFFF;
   --serk-theme-shell-action: #FFFFFF;
+  --serk-theme-text: #000000;
+  --serk-theme-text-muted: #78716C;
+  --serk-theme-border: #E7E5E4;
+  --serk-theme-radius: 24px;
   --serk-theme-on-primary: #FFFFFF;
-  --serk-theme-on-secondary: #FFFFFF;
+  --serk-theme-on-secondary: #111111;
   --serk-theme-on-shell-action: #111111;
   --serk-theme-utility-display: block;
   --serk-theme-font-heading: 'Inter';
-  --serk-theme-font-body: 'Poppins';
+  --serk-theme-font-body: 'Inter';
 }
 
 /* Base Body & Global Background */

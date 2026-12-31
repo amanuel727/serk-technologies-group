@@ -1,68 +1,40 @@
 /**
- * SERK Technologies Group - Universal Animated Header System
- * Delivers silky-smooth typing and clipping motion for all page headers
- * Styled in brand orange (#E3AB72) with blinking cursor '|'
+ * SERK Technologies Group - Animated page headings
+ * The first heading types itself once, then stays put. Headings further down
+ * the page are always shown in full so they can be read at any moment.
  */
 (function() {
-  function initSerkClipAnimation() {
-    var animElements = document.querySelectorAll('.wpr-anim-text-type-clip');
-    
-    animElements.forEach(function(container) {
-      if (container.getAttribute('data-serk-anim-running') === 'true') {
-        return;
-      }
+  function init() {
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.wpr-anim-text-type-clip').forEach(function(container, index) {
+      if (container.getAttribute('data-serk-anim-running') === 'true') return;
       container.setAttribute('data-serk-anim-running', 'true');
 
       var b = container.querySelector('.wpr-anim-text-inner b');
       var cursor = container.querySelector('.wpr-anim-text-cursor');
       if (!b) return;
-
-      // Remember the canonical full text
-      var fullText = b.getAttribute('data-full-text') || b.textContent.trim();
-      b.setAttribute('data-full-text', fullText);
+      var text = b.textContent.trim();
       b.classList.add('wpr-anim-text-visible');
       b.style.opacity = '1';
 
-      var currentIndex = 0;
-      var isDeleting = false;
-      var typingSpeed = 85;
-      var pauseFull = 2400; // Hold full text for 2.4s
-      var pauseEmpty = 550; // Pause before re-typing
-
-      function step() {
-        if (!isDeleting) {
-          currentIndex++;
-          b.textContent = fullText.substring(0, currentIndex);
-          if (currentIndex >= fullText.length) {
-            isDeleting = true;
-            setTimeout(step, pauseFull);
-            return;
-          }
-          setTimeout(step, typingSpeed);
-        } else {
-          currentIndex--;
-          b.textContent = fullText.substring(0, currentIndex);
-          if (currentIndex <= 0) {
-            isDeleting = false;
-            setTimeout(step, pauseEmpty);
-            return;
-          }
-          setTimeout(step, 45);
-        }
+      if (index > 0 || reduced) {
+        b.textContent = text;
+        if (cursor) cursor.style.display = 'none';
+        return;
       }
 
-      // Initial reveal
-      setTimeout(function() {
-        b.textContent = '';
-        step();
-      }, 250);
+      container.setAttribute('aria-label', text);
+      var shown = 0;
+      (function step() {
+        b.textContent = text.slice(0, ++shown);
+        if (shown < text.length) setTimeout(step, 70);
+      })();
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSerkClipAnimation);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    initSerkClipAnimation();
+    init();
   }
-  window.addEventListener('load', initSerkClipAnimation);
 })();

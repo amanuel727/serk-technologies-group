@@ -48,6 +48,47 @@
       frame = 0;
       halo.style.opacity = '0';
     });
+
+    // Adaptive crystal glass dock tone (switches smoothly between dark & light surfaces)
+    var dock = document.querySelector('#serk-global-header .serk-nav-desktop');
+    if (dock) {
+      var dockTimer = 0;
+      function parseRgb(str) {
+        var m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (!m) return null;
+        return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+      }
+      function updateDockTone() {
+        dockTimer = 0;
+        var rect = dock.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var stack = document.elementsFromPoint(cx, cy);
+        var bg = null;
+        for (var i = 0; i < stack.length; i++) {
+          var el = stack[i];
+          if (dock === el || dock.contains(el) || el.id === 'serk-cursor-halo') continue;
+          var style = getComputedStyle(el);
+          if (style.pointerEvents === 'none') continue;
+          var c = parseRgb(style.backgroundColor);
+          if (c && c.a >= 0.45) {
+            bg = c;
+            break;
+          }
+        }
+        if (!bg) bg = parseRgb(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+        var lum = 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b;
+        dock.classList.toggle('serk-dock-light', lum > 140);
+      }
+      function scheduleDockTone() {
+        if (!dockTimer) dockTimer = requestAnimationFrame(updateDockTone);
+      }
+      window.addEventListener('scroll', scheduleDockTone, { passive: true });
+      window.addEventListener('resize', scheduleDockTone, { passive: true });
+      updateDockTone();
+      setTimeout(updateDockTone, 250);
+    }
   }
 
   if (document.readyState === 'loading') {

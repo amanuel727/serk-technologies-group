@@ -661,62 +661,111 @@ section[data-id="e959569"],
     transform: translateX(-50%) !important;
     z-index: 9999 !important;
     margin-left: 0 !important;
-    background: rgba(12, 12, 12, 0.86) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    /* Default dark crystal glass (adapts smoothly over white/light backgrounds) */
+    background: linear-gradient(135deg, rgba(24, 24, 28, 0.42), rgba(10, 10, 14, 0.34)) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
     border-radius: 999px !important;
-    padding: 6px 8px !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    padding: 7px 9px !important;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition:
+      background 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(242, 242, 247, 0.46)) !important;
+    border: 1px solid rgba(17, 17, 17, 0.14) !important;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(17, 17, 17, 0.05) !important;
   }
   #serk-global-header .serk-menu {
     display: flex !important;
     list-style: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    gap: 4px !important;
+    gap: 5px !important;
     align-items: center !important;
   }
   #serk-global-header .serk-nav-link {
     min-height: 40px !important;
-    padding: 0 18px !important;
+    padding: 0 19px !important;
     border-radius: 999px !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    color: rgba(255, 255, 255, 0.88) !important;
-    transition: background-color 180ms ease, color 180ms ease !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    will-change: transform;
+    transition:
+      transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 220ms ease,
+      color 260ms ease,
+      box-shadow 260ms ease !important;
   }
   #serk-global-header .serk-nav-link:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
+    transform: translateY(-5px) scale(1.07) !important;
+    background: rgba(255, 255, 255, 0.22) !important;
     color: #FFFFFF !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
   }
   #serk-global-header .serk-nav-link[aria-current="page"] {
-    background: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     color: #111111 !important;
     font-weight: 600 !important;
     text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link {
+    color: rgba(17, 17, 17, 0.84) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link:hover {
+    background: rgba(17, 17, 17, 0.08) !important;
+    color: #111111 !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-nav-link[aria-current="page"] {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
   }
   #serk-global-header .serk-nav-link[aria-current="page"]::after {
     display: none !important;
   }
   #serk-global-header .serk-sub-menu {
     top: auto !important;
-    bottom: calc(100% + 14px) !important;
+    bottom: calc(100% + 16px) !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    border-radius: 14px !important;
+    border-radius: 18px !important;
     padding: 8px !important;
-    background: rgba(14, 14, 14, 0.96) !important;
-    backdrop-filter: blur(18px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5) !important;
+    background: rgba(18, 18, 22, 0.86) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-sub-menu {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(17, 17, 17, 0.12) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14) !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-sub-menu a {
+    color: #111111 !important;
+  }
+  #serk-global-header .serk-nav-desktop.serk-dock-light .serk-sub-menu a:hover {
+    background: rgba(17, 17, 17, 0.08) !important;
   }
   #serk-global-header .serk-menu-item-has-children:hover .serk-sub-menu,
   #serk-global-header .serk-menu-item-has-children:focus-within .serk-sub-menu {
     transform: translateX(-50%) !important;
   }
   #serk-global-header .serk-sub-menu a {
-    border-radius: 8px !important;
+    border-radius: 10px !important;
     padding: 9px 14px !important;
     white-space: nowrap !important;
   }
@@ -1168,7 +1217,50 @@ img[src*="/wp-content/uploads/serk/"][src$=".svg"],
 .serk-insight-thumb img,
 .serk-ov-media img[src$=".svg"] {
   filter: brightness(1.02) saturate(1.05) !important;
-  border-radius: 0 !important;
+}
+
+/* Premium rounded buttons, cards, boxes, media, and inputs site-wide */
+:is(
+  .serk-btn-primary,
+  .serk-btn-ghost,
+  .serk-cm-btn,
+  .serk-cm-btn-light,
+  .serk-header-project,
+  .serk-cat-pill,
+  .serk-filter-pill,
+  .serk-view-btn,
+  .elementor-button,
+  .serk-cm-footer .serk-footer-social-btn,
+  button.primary,
+  .serk-btn-mobile
+) {
+  border-radius: 999px !important;
+}
+:is(
+  .serk-sol-card,
+  .serk-about-photo-card,
+  .serk-ov-card,
+  .serk-family-tile,
+  .serk-insight-card,
+  .serk-category-nav,
+  .serk-gallery-item,
+  .serk-hero-inset,
+  .serk-gallery-notice
+) {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+:is(
+  .serk-ov-media,
+  .serk-sol-media,
+  .serk-insight-thumb
+) {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+body .serk-form :is(input:not([type="checkbox"]), select, textarea),
+.serk-form :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 12px !important;
 }
 
 /* Minimalized architectural footer + floating dock clearance */

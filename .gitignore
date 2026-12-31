@@ -32,3 +32,6 @@ original/
 
 # Local theme settings
 data/theme-settings.local.json*
+
+# Local PostgreSQL cluster
+.local-pg/
